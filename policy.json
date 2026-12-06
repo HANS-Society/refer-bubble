@@ -1,0 +1,104 @@
+{
+  "format": "hans-factory-policy/1",
+  "competition": "refer-bubble",
+  "hosts": [
+    "app.joinhans.io",
+    "docs.joinhans.io",
+    "github.com",
+    "hans-society.github.io",
+    "joinhans.io",
+    "nodejs.org",
+    "registry.npmjs.org",
+    "www.joinhans.io",
+    "www.w3.org"
+  ],
+  "packages": [],
+  "limits": {
+    "maxFileBytes": 100000,
+    "maxLockfileBytes": 2000000,
+    "maxChangedFiles": 100,
+    "maxCodeLineLength": 500,
+    "maxBlobChars": 200,
+    "testTimeoutMs": 60000,
+    "outputBytes": 1000000,
+    "coverageLines": 80,
+    "minEdgeTests": 3
+  },
+  "style": {
+    "finalNewline": true,
+    "trailingSpace": false,
+    "tabs": false,
+    "maxLineLength": 120
+  },
+  "steps": [],
+  "publicTests": {
+    "tests/public/css.test.mjs": {
+      "tests": 11,
+      "sha256": "18985f3352dcee453d6cc5ab91349ea2008f51c2afd435fddd31bbfe0f059e69"
+    },
+    "tests/public/mount.test.mjs": {
+      "tests": 13,
+      "sha256": "aad76210635c61043ecb9c53a87f663610ccc29868fddb5dca7138b9b5237c0e"
+    },
+    "tests/public/words.test.mjs": {
+      "tests": 9,
+      "sha256": "f68150a7623c2806d3e71b126e04f444ba2ee5a1ef17657a8682a47edabfc7a4"
+    }
+  },
+  "tasks": {
+    "RB-1": {
+      "kind": "build",
+      "paths": [
+        "site/refer/words.js",
+        "tests/unit/words.test.mjs"
+      ],
+      "packages": [],
+      "dependsOn": [],
+      "tests": [
+        "tests/public/words.test.mjs"
+      ]
+    },
+    "RB-2": {
+      "kind": "build",
+      "paths": [
+        "site/refer/bubble.css",
+        "tests/unit/css.test.mjs"
+      ],
+      "packages": [],
+      "dependsOn": [],
+      "tests": [
+        "tests/public/css.test.mjs"
+      ]
+    },
+    "RB-3": {
+      "kind": "build",
+      "paths": [
+        "site/refer/mount.js",
+        "tests/unit/mount.test.mjs"
+      ],
+      "packages": [],
+      "dependsOn": [
+        "RB-1",
+        "RB-2"
+      ],
+      "tests": [
+        "tests/public/mount.test.mjs"
+      ]
+    },
+    "RB-A1": {
+      "kind": "attack",
+      "target": "RB-1"
+    },
+    "RB-A2": {
+      "kind": "attack",
+      "target": "RB-2"
+    },
+    "RB-A3": {
+      "kind": "attack",
+      "target": "RB-3"
+    },
+    "RB-V1": {
+      "kind": "verify"
+    }
+  }
+}
