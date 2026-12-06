@@ -1,0 +1,16 @@
+{
+  "key": "RB-2",
+  "kind": "build",
+  "title": "The look and the motion",
+  "ubai": 31778,
+  "hours": 4,
+  "dependsOn": [],
+  "paths": [
+    "site/refer/bubble.css",
+    "tests/unit/css.test.mjs"
+  ],
+  "packages": [],
+  "tests": [
+    "tests/public/css.test.mjs"
+  ]
+}

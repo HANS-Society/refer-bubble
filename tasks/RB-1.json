@@ -1,0 +1,16 @@
+{
+  "key": "RB-1",
+  "kind": "build",
+  "title": "The link check and the markup",
+  "ubai": 15889,
+  "hours": 2,
+  "dependsOn": [],
+  "paths": [
+    "site/refer/words.js",
+    "tests/unit/words.test.mjs"
+  ],
+  "packages": [],
+  "tests": [
+    "tests/public/words.test.mjs"
+  ]
+}

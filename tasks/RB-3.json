@@ -1,0 +1,19 @@
+{
+  "key": "RB-3",
+  "kind": "build",
+  "title": "Put it beside the robot",
+  "ubai": 23833,
+  "hours": 3,
+  "dependsOn": [
+    "RB-1",
+    "RB-2"
+  ],
+  "paths": [
+    "site/refer/mount.js",
+    "tests/unit/mount.test.mjs"
+  ],
+  "packages": [],
+  "tests": [
+    "tests/public/mount.test.mjs"
+  ]
+}

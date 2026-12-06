@@ -1,0 +1,161 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1180 1072" role="img" aria-labelledby="title desc">
+  <title id="title">Refer friends: the target</title>
+  <desc id="desc">The bubble HANS asks for, drawn one to one in pixels at the bubble's 16 pixels to the em: closed
+    at the stage's top right, open signed in, open signed out, the Copy button's three words, and a phone 390 pixels
+    wide with the panel under the robot. The measures in pixels sit beside each part; bubble.css writes them in em.
+    The robot is only outlined here: the bubble depends on the stage's box, never on what the robot shows.</desc>
+  <style>
+    text { font-family: 'Space Grotesk', system-ui, sans-serif; }
+    .cap { font-size: 10px; font-weight: 600; letter-spacing: 1.6px; fill: #94C3FF; }
+    .note { font-size: 11px; fill: #7D90B6; }
+    .ms { font-size: 11px; fill: #94C3FF; }
+    .say { font-size: 14px; fill: #EAF3FF; }
+    .rate { font-weight: 700; fill: #DCEBFF; }
+    .line { font-size: 14px; fill: #B3C4E2; }
+    .link { font-size: 13px; font-weight: 500; fill: #EAF3FF; }
+    .btn { font-size: 14px; font-weight: 600; fill: #06122E; text-anchor: middle; }
+    .mo { font-size: 12px; fill: #B3C4E2; }
+    .stage { fill: none; stroke: #5A6C92; stroke-dasharray: 4 4; }
+    .robot { fill: #B3C4E2; opacity: 0.12; }
+    .rim { fill: none; stroke: #CFE3FF; stroke-opacity: 0.26; }
+    .bubble { fill: #0A183A; fill-opacity: 0.78; }
+    .panel { fill: #0A183A; fill-opacity: 0.94; }
+    .tail { fill: #0A183A; fill-opacity: 0.78; stroke: #CFE3FF; stroke-opacity: 0.2; }
+    .well { fill: #02050D; fill-opacity: 0.45; stroke: #A0C8FF; stroke-opacity: 0.14; }
+    .measure { stroke: #94C3FF; stroke-opacity: 0.6; }
+  </style>
+  <defs>
+    <linearGradient id="primary" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#F6FAFF"/>
+      <stop offset="0.48" stop-color="#CFE3FF"/>
+      <stop offset="1" stop-color="#9CC4FF"/>
+    </linearGradient>
+    <linearGradient id="sheen" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#FFFFFF" stop-opacity="0.08"/>
+      <stop offset="1" stop-color="#FFFFFF" stop-opacity="0.015"/>
+    </linearGradient>
+  </defs>
+
+  <rect width="1180" height="1072" fill="#02050D"/>
+  <text x="24" y="30" class="cap">REFER FRIENDS</text>
+  <text x="24" y="48" class="note">Drawn one to one, in pixels at the bubble's 16 to the em. The dashed lines are the
+    robot's stage.</text>
+
+  <!-- 1. Closed, from 981 pixels wide: Earn's bubble, its right edge on the stage's, 120 below its top. -->
+  <text x="24" y="74" class="cap">CLOSED, FROM 981 PIXELS WIDE</text>
+  <path class="stage" d="M24 80H384V400"/>
+  <circle class="robot" cx="170" cy="300" r="62"/>
+  <path class="robot" d="M168 238V214h4v24Z"/>
+  <text x="138" y="384" class="note">the robot</text>
+  <path class="tail" d="M216 245h13l-16 10Z"/>
+  <rect class="bubble" x="196" y="200" width="188" height="45" rx="20"/>
+  <rect x="196" y="200" width="188" height="45" rx="20" fill="url(#sheen)"/>
+  <rect class="rim" x="196.5" y="200.5" width="187" height="44" rx="19.5"/>
+  <text x="212" y="227.5" class="say">Invite friends, earn <tspan class="rate">10%</tspan></text>
+  <path class="measure" d="M376 80v120M372 80h8M372 200h8"/>
+  <text x="370" y="144" class="ms" text-anchor="end">120</text>
+  <text x="384" y="270" class="ms" text-anchor="end">45 tall, corners 20, padding 13 and 16</text>
+  <text x="240" y="288" class="ms">tail 13 by 10,</text>
+  <text x="240" y="303" class="ms">20 from the left end,</text>
+  <text x="240" y="318" class="ms">pointing at the robot</text>
+  <text x="240" y="340" class="note">Below 981: 10 below</text>
+  <text x="240" y="355" class="note">the stage's top.</text>
+
+  <!-- 2. Open, signed in: the panel 8 below the bubble, right edges aligned, 336 wide. -->
+  <text x="420" y="74" class="cap">OPEN, SIGNED IN</text>
+  <path class="stage" d="M420 80H780V560"/>
+  <circle class="robot" cx="520" cy="300" r="62"/>
+  <path class="tail" d="M612 245h13l-16 10Z"/>
+  <rect class="bubble" x="592" y="200" width="188" height="45" rx="20"/>
+  <rect x="592" y="200" width="188" height="45" rx="20" fill="url(#sheen)"/>
+  <rect class="rim" x="592.5" y="200.5" width="187" height="44" rx="19.5"/>
+  <text x="608" y="227.5" class="say">Invite friends, earn <tspan class="rate">10%</tspan></text>
+  <rect class="panel" x="444" y="253" width="336" height="203" rx="22"/>
+  <rect x="444" y="253" width="336" height="203" rx="22" fill="url(#sheen)"/>
+  <rect class="rim" x="444.5" y="253.5" width="335" height="202" rx="21.5"/>
+  <text x="462" y="286" class="line">Every UBAI bounty they claim earns you a</text>
+  <text x="462" y="306.3" class="line">10% bonus, paid to your primary wallet after</text>
+  <text x="462" y="326.6" class="line">their reward is confirmed.</text>
+  <rect class="well" x="462" y="344" width="300" height="38" rx="12"/>
+  <text x="474" y="368" class="link">https://app.joinhans.io/join?ref=ada0demo</text>
+  <rect x="462" y="394" width="300" height="44" rx="22" fill="url(#primary)"/>
+  <text x="612" y="421" class="btn">Copy my link</text>
+  <text x="786" y="253" class="ms">8</text>
+  <path class="measure" d="M444 470H780M444 466v8M780 466v8"/>
+  <text x="612" y="488" class="ms" text-anchor="middle">336, or the stage's width when that is less</text>
+  <text x="444" y="508" class="ms">padding 18, 12 between the three, corners 22</text>
+  <text x="444" y="524" class="ms">the line: 14, line height 1.45, three lines at most</text>
+  <text x="444" y="540" class="ms">the link: 13, in a well with corners 12, on one line</text>
+  <text x="444" y="556" class="ms">Copy: the kit's primary button, full width, 44 tall</text>
+
+  <!-- 3. Open, signed out: the same line, and the page's own Log in. -->
+  <text x="816" y="74" class="cap">OPEN, SIGNED OUT</text>
+  <path class="stage" d="M816 80H1156V420"/>
+  <path class="tail" d="M988 245h13l-16 10Z"/>
+  <rect class="bubble" x="968" y="200" width="188" height="45" rx="20"/>
+  <rect x="968" y="200" width="188" height="45" rx="20" fill="url(#sheen)"/>
+  <rect class="rim" x="968.5" y="200.5" width="187" height="44" rx="19.5"/>
+  <text x="984" y="227.5" class="say">Invite friends, earn <tspan class="rate">10%</tspan></text>
+  <rect class="panel" x="820" y="253" width="336" height="153" rx="22"/>
+  <rect x="820" y="253" width="336" height="153" rx="22" fill="url(#sheen)"/>
+  <rect class="rim" x="820.5" y="253.5" width="335" height="152" rx="21.5"/>
+  <text x="838" y="286" class="line">Every UBAI bounty they claim earns you a</text>
+  <text x="838" y="306.3" class="line">10% bonus, paid to your primary wallet after</text>
+  <text x="838" y="326.6" class="line">their reward is confirmed.</text>
+  <rect x="838" y="344" width="300" height="44" rx="22" fill="url(#primary)"/>
+  <text x="988" y="371" class="btn">Log in</text>
+  <text x="820" y="426" class="ms">the page's own Log in, the panel's full width</text>
+
+  <!-- The Copy button's other words: the same button, the same width. -->
+  <text x="816" y="462" class="cap">AFTER A COPY, FOR TWO SECONDS</text>
+  <rect x="838" y="472" width="300" height="44" rx="22" fill="url(#primary)"/>
+  <text x="988" y="499" class="btn">Copied.</text>
+  <rect x="838" y="526" width="300" height="44" rx="22" fill="url(#primary)"/>
+  <text x="988" y="553" class="btn">Selected. Copy it with ⌘C or Ctrl+C.</text>
+  <text x="838" y="588" class="note">The link is selected when the browser refuses.</text>
+
+  <!-- 4. A phone, 390 wide: the bubble where it was, the panel under the stage, its tail pointing up. -->
+  <text x="24" y="624" class="cap">PHONE, UP TO 640 PIXELS WIDE: A WINDOW 390 WIDE</text>
+  <path class="stage" d="M24 760V634H382V760M24 774V830H382V774"/>
+  <path class="measure" d="M18 760l12 6M376 760l12 6M18 768l12 6M376 768l12 6"/>
+  <text x="34" y="650" class="note">the stage, 430 tall,</text>
+  <text x="34" y="664" class="note">drawn short here</text>
+  <circle class="robot" cx="150" cy="740" r="46"/>
+  <path class="tail" d="M214 689h13l-16 10Z"/>
+  <rect class="bubble" x="194" y="644" width="188" height="45" rx="20"/>
+  <rect x="194" y="644" width="188" height="45" rx="20" fill="url(#sheen)"/>
+  <rect class="rim" x="194.5" y="644.5" width="187" height="44" rx="19.5"/>
+  <text x="210" y="671.5" class="say">Invite friends, earn <tspan class="rate">10%</tspan></text>
+  <path class="panel" d="M191 842h24l-12-12Z"/>
+  <rect class="panel" x="24" y="842" width="358" height="203" rx="22"/>
+  <rect x="24" y="842" width="358" height="203" rx="22" fill="url(#sheen)"/>
+  <rect class="rim" x="24.5" y="842.5" width="357" height="202" rx="21.5"/>
+  <text x="42" y="875" class="line">Every UBAI bounty they claim earns you a 10%</text>
+  <text x="42" y="895.3" class="line">bonus, paid to your primary wallet after their</text>
+  <text x="42" y="915.6" class="line">reward is confirmed.</text>
+  <rect class="well" x="42" y="933" width="322" height="38" rx="12"/>
+  <text x="54" y="957" class="link">https://app.joinhans.io/join?ref=ada0demo</text>
+  <rect x="42" y="983" width="322" height="44" rx="22" fill="url(#primary)"/>
+  <text x="203" y="1010" class="btn">Copy my link</text>
+  <text x="392" y="840" class="ms">12 below the stage, its sides on the stage's</text>
+  <text x="392" y="856" class="ms">tail 24 by 12, centred, pointing up at the robot</text>
+  <text x="392" y="872" class="ms">every target 44 tall or more</text>
+
+  <!-- The motion, in words: SPEC.md M1 to M10 have the exact rules. -->
+  <text x="660" y="660" class="cap">THE MOTION</text>
+  <text x="660" y="684" class="mo">Closed: the bubble and its tail bob 8 up and back, 5 s,</text>
+  <text x="660" y="700" class="mo">ease-in-out, forever (Earn's bob). Paused while open.</text>
+  <text x="660" y="724" class="mo">Pointer or focus: brighter, a soft blue glow, within 200 ms.</text>
+  <text x="660" y="748" class="mo">Opening: grows out of the bubble's middle, from 0.5, 12 up,</text>
+  <text x="660" y="764" class="mo">opacity 0, in 380 ms with the kit's spring.</text>
+  <text x="660" y="788" class="mo">Then the line, the link and Copy, from 6 lower,</text>
+  <text x="660" y="804" class="mo">260 ms each, at 60, 120 and 180 ms.</text>
+  <text x="660" y="828" class="mo">A band of light crosses the link once: 700 ms, from 250 ms.</text>
+  <text x="660" y="852" class="mo">Phone: rises from 16 lower at 0.96, 380 ms, the spring.</text>
+  <text x="660" y="876" class="mo">Closing: 160 ms back the way it came, then hidden.</text>
+  <text x="660" y="900" class="mo">Copied: a swell to 1.04. Refused: a nudge, 4 left and 4</text>
+  <text x="660" y="916" class="mo">right. 300 ms each.</text>
+  <text x="660" y="940" class="mo">Reduced motion: none of it. There at once, gone at once.</text>
+  <text x="660" y="964" class="mo">Never a fade under 0.35 opacity and back within half a</text>
+  <text x="660" y="980" class="mo">second; nothing moves but opacity, transform and filter.</text>
+</svg>
