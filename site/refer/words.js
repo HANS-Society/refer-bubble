@@ -29,8 +29,9 @@ export function checkLink(link) {
 export function referMarkup(link, options) {
   if (link !== null && typeof link !== 'string') throw new TypeError('Invalid type for link');
   if (link !== null) checkLink(link);
-  if (!isRecord(options) || typeof options.id !== 'string') throw new TypeError('Invalid type for options');
+  if (!isRecord(options)) throw new TypeError('Invalid type for options');
   const { id } = options;
+  if (typeof id !== 'string') throw new TypeError('Invalid type for id');
   if (!ID.test(id)) throw new RangeError('Invalid value for id');
   const w = REFER_WORDS;
   const tail = '<span class="rfb-tail" aria-hidden="true"></span>';
