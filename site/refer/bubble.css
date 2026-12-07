@@ -80,6 +80,7 @@
   background: rgba(2, 5, 13, .45);
   box-shadow: inset 0 0 0 1px var(--hv-line);
   overflow-wrap: anywhere;
+  -webkit-user-select: all;
   user-select: all;
 }
 .rfb-link::after {
@@ -114,16 +115,16 @@
 /* D9: the phone: the panel under the robot, its sides on the stage's, its tail pointing up. */
 @media (max-width: 640px) {
   .rfb-panel { top: calc(100% + .75em); left: 0; width: auto; transform-origin: 50% 0; }
-  .rfb-panel .rfb-tail {
-    position: absolute;
-    bottom: 100%;
-    left: 50%;
-    display: block;
-    width: 1.5em;
-    height: .75em;
-    margin-left: -.75em;
+  .rfb-panel .rfb-tail { position: absolute; bottom: 100%; left: 50%; display: block; width: 1.5em; height: .75em;
+    margin-left: -.75em; }
+  .rfb-panel .rfb-tail::before, .rfb-panel .rfb-tail::after { content: ""; position: absolute; inset: 0; }
+  .rfb-panel .rfb-tail::before {
     background: rgba(10, 24, 58, .94);
-    clip-path: polygon(50% 0, 100% 100%, 0 100%);
+    clip-path: polygon(.75em .0884em, 1.4116em .75em, .0884em .75em);
+  }
+  .rfb-panel .rfb-tail::after {
+    background: rgba(207, 227, 255, .2);
+    clip-path: polygon(evenodd, .0884em .75em, .75em .0884em, 1.4116em .75em, 1.5em .75em, .75em 0, 0 .75em);
   }
 }
 
@@ -139,18 +140,18 @@
 @keyframes rfb-nudge { 25% { transform: translateX(-.2857em); } 75% { transform: translateX(.2857em); } }
 .rfb[data-state="open"] .rfb-panel { animation: rfb-grow 380ms var(--hv-spring); }
 .rfb[data-state="closing"] .rfb-panel { animation: rfb-shrink 160ms var(--hv-ease) forwards; }
-.rfb[data-state="open"] .rfb-line { animation: rfb-up 260ms var(--hv-ease) 60ms backwards; }
-.rfb[data-state="open"] .rfb-link, .rfb[data-state="open"] .rfb-login {
+.rfb:not([data-state="closed"]) .rfb-line { animation: rfb-up 260ms var(--hv-ease) 60ms backwards; }
+.rfb:not([data-state="closed"]) .rfb-link, .rfb:not([data-state="closed"]) .rfb-login {
   animation: rfb-up 260ms var(--hv-ease) 120ms backwards;
 }
-.rfb[data-state="open"] .rfb-copy { animation: rfb-up 260ms var(--hv-ease) 180ms backwards; }
-.rfb[data-state="open"] .rfb-copy[data-copy="done"] {
+.rfb:not([data-state="closed"]) .rfb-copy { animation: rfb-up 260ms var(--hv-ease) 180ms backwards; }
+.rfb:not([data-state="closed"]) .rfb-copy[data-copy="done"] {
   animation: rfb-up 260ms var(--hv-ease) 180ms backwards, rfb-swell 300ms var(--hv-spring);
 }
-.rfb[data-state="open"] .rfb-copy[data-copy="failed"] {
+.rfb:not([data-state="closed"]) .rfb-copy[data-copy="failed"] {
   animation: rfb-up 260ms var(--hv-ease) 180ms backwards, rfb-nudge 300ms var(--hv-ease);
 }
-.rfb[data-state="open"] .rfb-link::after { animation: rfb-band 700ms var(--hv-ease) 250ms backwards; }
+.rfb:not([data-state="closed"]) .rfb-link::after { animation: rfb-band 700ms var(--hv-ease) 250ms backwards; }
 @media (max-width: 640px) {
   .rfb[data-state="open"] .rfb-panel { animation: rfb-rise 380ms var(--hv-spring); }
   .rfb[data-state="closing"] .rfb-panel { animation: rfb-sink 160ms var(--hv-ease) forwards; }
@@ -160,9 +161,11 @@
 @media (prefers-reduced-motion: reduce) {
   .rfb, .rfb * { animation: none; transition: none; }
   .rfb-say, .rfb[data-state="open"] .rfb-panel, .rfb[data-state="closing"] .rfb-panel,
-  .rfb[data-state="open"] .rfb-line, .rfb[data-state="open"] .rfb-link, .rfb[data-state="open"] .rfb-login,
-  .rfb[data-state="open"] .rfb-copy, .rfb[data-state="open"] .rfb-copy[data-copy="done"],
-  .rfb[data-state="open"] .rfb-copy[data-copy="failed"], .rfb[data-state="open"] .rfb-link::after {
+  .rfb:not([data-state="closed"]) .rfb-line, .rfb:not([data-state="closed"]) .rfb-link,
+  .rfb:not([data-state="closed"]) .rfb-login, .rfb:not([data-state="closed"]) .rfb-copy,
+  .rfb:not([data-state="closed"]) .rfb-copy[data-copy="done"],
+  .rfb:not([data-state="closed"]) .rfb-copy[data-copy="failed"],
+  .rfb:not([data-state="closed"]) .rfb-link::after {
     animation: none;
   }
   .rfb-say { transition: none; }

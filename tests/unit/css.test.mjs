@@ -76,6 +76,8 @@ function box(value) {
 const reduced = (within) => within.length === 1 && within[0] === REDUCED;
 const narrow = (within) => within.length === 1 && within[0] === '@media(max-width:980px)';
 const open = (rest) => `.rfb[data-state="open"] ${rest}`;
+/** Open or closing: the insides keep their arrival while the panel goes. */
+const live = (rest) => `.rfb:not([data-state="closed"]) ${rest}`;
 /** An em length as pixels at `base`, to a tenth of a pixel. */
 const px = (value, base) => Math.round(Number.parseFloat(value) * base * 10) / 10;
 const near = (value, base, want, what) => assert.ok(Math.abs(px(value, base) - want) <= 0.1,
@@ -180,7 +182,12 @@ test('D9: on a phone the panel lies under the stage, its tail centred and pointi
   near(get('.rfb-panel .rfb-tail', 'width', phone), 16, 24, 'tail width');
   near(get('.rfb-panel .rfb-tail', 'height', phone), 16, 12, 'tail height');
   assert.equal(get('.rfb-panel .rfb-tail', 'bottom', phone), '100%');
-  assert.equal(get('.rfb-panel .rfb-tail', 'clip-path', phone), 'polygon(50% 0, 100% 100%, 0 100%)');
+  assert.equal(get('.rfb-panel .rfb-tail::before', 'background', phone), 'rgba(10, 24, 58, .94)');
+  const ring = get('.rfb-panel .rfb-tail::after', 'clip-path', phone)
+    .match(/(?:\d*\.)?\d+(?:em)?/g).map((v) => px(v, 16));
+  const outer = [];
+  for (let i = 6; i < 12; i += 2) outer.push([ring[i], ring[i + 1]]);
+  assert.deepEqual(outer, [[24, 12], [12, 0], [0, 12]], 'its point at the top centre, its base on the panel');
 });
 
 test('M1, M2: the bob, paused while open; the brightening', () => {
@@ -215,15 +222,15 @@ test('M3, M6, M7: the panel grows out of the bubble, rises on a phone, and goes 
 
 test('M4, M5: the insides arrive one after the other and let go; the band crosses the link once', () => {
   for (const [sel, delay] of [['.rfb-line', 60], ['.rfb-link', 120], ['.rfb-login', 120], ['.rfb-copy', 180]]) {
-    const [arrive] = items(get(open(sel), 'animation'));
+    const [arrive] = items(get(live(sel), 'animation'));
     assert.deepEqual([arrive.ms, arrive.delay], [260, delay], sel);
     assert.ok(arrive.rest.includes('var(--hv-ease)'), sel);
     assert.ok(!arrive.rest.includes('forwards') && !arrive.rest.includes('both'), `${sel} lets go of its transform`);
-    const from = framesOf(get(open(sel), 'animation'))['0%'];
+    const from = framesOf(get(live(sel), 'animation'))['0%'];
     assert.equal(from.opacity, '0');
     near(/translateY\(([^)]*)\)/.exec(from.transform)[1], 14, 5.6, `${sel} from about 6 lower`);
   }
-  const band = get(open('.rfb-link::after'), 'animation');
+  const band = get(live('.rfb-link::after'), 'animation');
   assert.deepEqual([ms(band), motion(band).delay], [700, 250]);
   assert.ok(has(band, ['var(--hv-ease)']) && !has(band, ['infinite']));
   assert.deepEqual(framesOf(band),
@@ -234,9 +241,9 @@ test('M4, M5: the insides arrive one after the other and let go; the band crosse
 });
 
 test('M8: the swell and the nudge, added to the arrival', () => {
-  const arrival = get(open('.rfb-copy'), 'animation');
+  const arrival = get(live('.rfb-copy'), 'animation');
   for (const [copy, ease, frame] of [['done', 'var(--hv-spring)', 'scale(1.04)'], ['failed', 'var(--hv-ease)', null]]) {
-    const list = get(open(`.rfb-copy[data-copy="${copy}"]`), 'animation').split(/,(?![^(]*\))/).map((v) => v.trim());
+    const list = get(live(`.rfb-copy[data-copy="${copy}"]`), 'animation').split(/,(?![^(]*\))/).map((v) => v.trim());
     assert.equal(list[0], arrival, `${copy}: the arrival, the same`);
     assert.equal(ms(list[1]), 300);
     assert.ok(has(list[1], [ease]));
@@ -248,6 +255,6 @@ test('M8: the swell and the nudge, added to the arrival', () => {
 
 test('M10: with reduced motion the brightening comes at once and the band never runs', () => {
   assert.equal(get('.rfb-say', 'transition', reduced), 'none');
-  assert.equal(get(open('.rfb-link::after'), 'animation', reduced), 'none');
-  assert.equal(get(open('.rfb-copy[data-copy="done"]'), 'animation', reduced), 'none');
+  assert.equal(get(live('.rfb-link::after'), 'animation', reduced), 'none');
+  assert.equal(get(live('.rfb-copy[data-copy="done"]'), 'animation', reduced), 'none');
 });
