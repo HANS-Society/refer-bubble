@@ -31,7 +31,7 @@ export function mountReferBubble(options, env) {
 
   // N3: one write of markup, under an id the page does not have yet.
   let n = 1;
-  while (doc.getElementById(`rfb-${n}`) !== null) n += 1;
+  while (doc.getElementById(`rfb-${n}`)) n += 1;
   const holder = doc.createElement('div');
   holder.innerHTML = referMarkup(link, { id: `rfb-${n}` });
   const rfb = holder.querySelector('.rfb');
@@ -60,7 +60,7 @@ export function mountReferBubble(options, env) {
   /** N7: the Copy button's own words, with no data-copy and no timer. */
   function wordsBack() {
     saidTimer = stop(saidTimer);
-    if (copy === null) return;
+    if (!copy) return;
     if (copy.textContent !== REFER_WORDS.copy) copy.textContent = REFER_WORDS.copy;
     copy.removeAttribute('data-copy');
   }
@@ -133,7 +133,7 @@ export function mountReferBubble(options, env) {
     if (say.contains(target)) {
       if (state === 'open') close();
       else open();
-    } else if (copy !== null && copy.contains(target) && state === 'open') copyLink();
+    } else if (copy && copy.contains(target) && state === 'open') copyLink();
   }
   function heardKey(event) {
     if (state !== 'open' || event.key !== 'Escape') return;
