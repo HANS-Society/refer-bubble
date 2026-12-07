@@ -76,8 +76,8 @@ function box(value) {
 const reduced = (within) => within.length === 1 && within[0] === REDUCED;
 const narrow = (within) => within.length === 1 && within[0] === '@media(max-width:980px)';
 const open = (rest) => `.rfb[data-state="open"] ${rest}`;
-/** Open or closing: the insides keep their arrival while the panel goes. */
-const live = (rest) => `.rfb:not([data-state="closed"]) ${rest}`;
+/** The insides and the band animate only while open, so an open during the close plays them again (RB-A2-1). */
+const live = (rest) => `.rfb[data-state="open"] ${rest}`;
 /** An em length as pixels at `base`, to a tenth of a pixel. */
 const px = (value, base) => Math.round(Number.parseFloat(value) * base * 10) / 10;
 const near = (value, base, want, what) => assert.ok(Math.abs(px(value, base) - want) <= 0.1,
@@ -257,4 +257,26 @@ test('M10: with reduced motion the brightening comes at once and the band never 
   assert.equal(get('.rfb-say', 'transition', reduced), 'none');
   assert.equal(get(live('.rfb-link::after'), 'animation', reduced), 'none');
   assert.equal(get(live('.rfb-copy[data-copy="done"]'), 'animation', reduced), 'none');
+});
+
+test('M4, M5: an open that comes during the close plays the insides and the band again', () => {
+  // A CSS animation plays again only when its name comes back to an element that had none. The close (closing) must
+  // therefore give the insides and the band no animation, and the open give them their arrival.
+  const parts = ['.rfb-line', '.rfb-link', '.rfb-login', '.rfb-copy', '.rfb-copy[data-copy="done"]',
+    '.rfb-copy[data-copy="failed"]', '.rfb-link::after'];
+  const animated = (sel) => sheet.rules.filter((r) => r.within.length === 0 && r.decls.has('animation')
+    && r.selectors.some((s) => s.endsWith(` ${sel}`)));
+  for (const sel of parts) {
+    const rules = animated(sel);
+    assert.ok(rules.length > 0, sel);
+    for (const r of rules) {
+      for (const s of r.selectors.filter((x) => x.endsWith(` ${sel}`))) {
+        assert.equal(s, open(sel), `${sel} animates only while open, not under ${s}`);
+      }
+    }
+    assert.match(get(open(sel), 'animation'), /^rfb-(?:up|band) /, sel);
+  }
+  assert.match(get('.rfb[data-state="closing"] .rfb-panel', 'animation'), /^rfb-shrink 160ms/, 'the close still plays');
+  // the same holds with reduced motion: nothing moves, and nothing is left under the old open-or-closing selector
+  assert.ok(!CSS.replace(/\/\*[\s\S]*?\*\//g, ' ').includes(':not([data-state="closed"])'));
 });

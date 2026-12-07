@@ -140,18 +140,20 @@
 @keyframes rfb-nudge { 25% { transform: translateX(-.2857em); } 75% { transform: translateX(.2857em); } }
 .rfb[data-state="open"] .rfb-panel { animation: rfb-grow 380ms var(--hv-spring); }
 .rfb[data-state="closing"] .rfb-panel { animation: rfb-shrink 160ms var(--hv-ease) forwards; }
-.rfb:not([data-state="closed"]) .rfb-line { animation: rfb-up 260ms var(--hv-ease) 60ms backwards; }
-.rfb:not([data-state="closed"]) .rfb-link, .rfb:not([data-state="closed"]) .rfb-login {
+/* M4, M5: the insides and the band run only while open, so an open that comes during the close (closing, then
+   open again) gives them back their animations and plays them again, as every open does. */
+.rfb[data-state="open"] .rfb-line { animation: rfb-up 260ms var(--hv-ease) 60ms backwards; }
+.rfb[data-state="open"] .rfb-link, .rfb[data-state="open"] .rfb-login {
   animation: rfb-up 260ms var(--hv-ease) 120ms backwards;
 }
-.rfb:not([data-state="closed"]) .rfb-copy { animation: rfb-up 260ms var(--hv-ease) 180ms backwards; }
-.rfb:not([data-state="closed"]) .rfb-copy[data-copy="done"] {
+.rfb[data-state="open"] .rfb-copy { animation: rfb-up 260ms var(--hv-ease) 180ms backwards; }
+.rfb[data-state="open"] .rfb-copy[data-copy="done"] {
   animation: rfb-up 260ms var(--hv-ease) 180ms backwards, rfb-swell 300ms var(--hv-spring);
 }
-.rfb:not([data-state="closed"]) .rfb-copy[data-copy="failed"] {
+.rfb[data-state="open"] .rfb-copy[data-copy="failed"] {
   animation: rfb-up 260ms var(--hv-ease) 180ms backwards, rfb-nudge 300ms var(--hv-ease);
 }
-.rfb:not([data-state="closed"]) .rfb-link::after { animation: rfb-band 700ms var(--hv-ease) 250ms backwards; }
+.rfb[data-state="open"] .rfb-link::after { animation: rfb-band 700ms var(--hv-ease) 250ms backwards; }
 @media (max-width: 640px) {
   .rfb[data-state="open"] .rfb-panel { animation: rfb-rise 380ms var(--hv-spring); }
   .rfb[data-state="closing"] .rfb-panel { animation: rfb-sink 160ms var(--hv-ease) forwards; }
@@ -161,11 +163,11 @@
 @media (prefers-reduced-motion: reduce) {
   .rfb, .rfb * { animation: none; transition: none; }
   .rfb-say, .rfb[data-state="open"] .rfb-panel, .rfb[data-state="closing"] .rfb-panel,
-  .rfb:not([data-state="closed"]) .rfb-line, .rfb:not([data-state="closed"]) .rfb-link,
-  .rfb:not([data-state="closed"]) .rfb-login, .rfb:not([data-state="closed"]) .rfb-copy,
-  .rfb:not([data-state="closed"]) .rfb-copy[data-copy="done"],
-  .rfb:not([data-state="closed"]) .rfb-copy[data-copy="failed"],
-  .rfb:not([data-state="closed"]) .rfb-link::after {
+  .rfb[data-state="open"] .rfb-line, .rfb[data-state="open"] .rfb-link,
+  .rfb[data-state="open"] .rfb-login, .rfb[data-state="open"] .rfb-copy,
+  .rfb[data-state="open"] .rfb-copy[data-copy="done"],
+  .rfb[data-state="open"] .rfb-copy[data-copy="failed"],
+  .rfb[data-state="open"] .rfb-link::after {
     animation: none;
   }
   .rfb-say { transition: none; }
