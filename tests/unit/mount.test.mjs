@@ -129,12 +129,15 @@ test('N6: while closing or closed, Escape, a press and focus outside do nothing'
       p.stage.press(say);
     }
     const timers = p.stage.timerCount();
+    p.stage.advance(100);
     assert.equal(p.stage.key('Escape').defaultPrevented, false, step);
     p.stage.pointerDown(p.robot);
     p.stage.tab(p.elsewhere);
     assert.equal(state(p), step);
     assert.equal(p.stage.timerCount(), timers);
   }
+  p.stage.advance(CLOSE_MS - 100);
+  assert.equal(state(p), 'closed', 'the close timer was not started again');
 });
 
 test('N6: a press on nothing closes it; a press or focus outside never moves the focus itself', () => {
@@ -235,6 +238,8 @@ test('N11: destroy mid copy and mid close, without this; a late answer changes n
   p.stage.press(p.find('.rfb-say'));
   p.stage.press(p.find('.rfb-say'));
   p.stage.press(p.copy);
+  p.stage.press(p.find('.rfb-say'));
+  assert.equal(p.stage.timerCount(), 1);
   const { destroy } = p.handle;
   destroy();
   assert.equal(p.stage.timerCount(), 0);
@@ -247,4 +252,62 @@ test('N11: destroy mid copy and mid close, without this; a late answer changes n
   out.destroy();
   assert.equal(q.find('.rfb'), null);
   assert.equal(q.login.parentElement.getAttribute('data-slot'), 'login', 'it left with the bubble');
+});
+
+test('N6: Escape puts the focus on the bubble, wherever it was', () => {
+  const p = opened();
+  p.stage.tab(p.elsewhere);
+  p.stage.press(p.find('.rfb-say'));
+  p.stage.tab(p.copy);
+  assert.equal(p.document.activeElement, p.copy);
+  p.stage.key('Escape');
+  assert.equal(p.document.activeElement, p.find('.rfb-say'));
+});
+
+test('N8: two answers in a row leave one words timer, counting from the second', async () => {
+  const p = opened({ clipboard: 'hold' });
+  p.stage.press(p.copy);
+  p.stage.answer('ok');
+  await p.stage.settle();
+  p.stage.advance(1000);
+  p.stage.press(p.copy);
+  p.stage.answer('refuse');
+  await p.stage.settle();
+  assert.equal(p.stage.timerCount(), 1);
+  p.stage.advance(1500);
+  assert.deepEqual(words(p), [REFER_WORDS.failed, 'failed'], 'the first timer is gone');
+  p.stage.advance(500);
+  assert.deepEqual(words(p), [REFER_WORDS.copy, null]);
+});
+
+test('N1: the document and window of env are used even when the page has its own', () => {
+  const p = page();
+  const other = page();
+  const doc = Object.getOwnPropertyDescriptor(globalThis, 'document');
+  const win = Object.getOwnPropertyDescriptor(globalThis, 'window');
+  globalThis.document = other.document;
+  globalThis.window = other.window;
+  try {
+    mount(p);
+    p.stage.press(p.find('.rfb-say'));
+    p.stage.key('Escape');
+    assert.equal(p.find('.rfb').getAttribute('data-state'), 'closing');
+    assert.equal(other.stage.timerCount(), 0);
+  } finally {
+    if (doc) Object.defineProperty(globalThis, 'document', doc);
+    else delete globalThis.document;
+    if (win) Object.defineProperty(globalThis, 'window', win);
+    else delete globalThis.window;
+  }
+});
+
+test('N11: an answer that comes after destroy, while the panel was open, changes nothing', async () => {
+  const p = opened({ clipboard: 'hold' });
+  p.stage.press(p.copy);
+  p.handle.destroy();
+  p.stage.answer('refuse');
+  await p.stage.settle();
+  assert.deepEqual(words(p), [REFER_WORDS.copy, null]);
+  assert.equal(p.stage.selected, null);
+  assert.equal(p.stage.timerCount(), 0);
 });
