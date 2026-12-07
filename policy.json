@@ -99,6 +99,17 @@
     },
     "RB-V1": {
       "kind": "verify"
+    },
+    "RB-F1": {
+      "kind": "fix",
+      "target": "RB-2",
+      "finding": "RB-A2-1",
+      "paths": [
+        "site/refer/bubble.css",
+        "tests/unit/css.test.mjs"
+      ],
+      "packages": [],
+      "attackTests": {}
     }
   }
 }
